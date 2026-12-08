@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Marca nas fotos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="wrap">
+    <header>
+    <div class="header-layout">
+      <div class="header-copy">
+        <h1>WaterMark Wecare</h1>
+        <h2>By Lais Dare / 2026</h2>
+        <p>Escolha a pasta, marque as fotos e escolha qual marca d'água adicionar.</p>
+      </div>
+      <p class="header-note">
+        Processamento local <span aria-hidden="true">·</span> Atalhos
+        <kbd>1</kbd> e <kbd>2</kbd>
+      </p>
+    </div>
+      <p id="avisoMarcas" class="aviso-marcas" aria-live="polite"></p>
+    </header>
+    <section class="panel upload-panel">
+      <div class="upload-toolbar">
+        <label class="file-btn">
+          <svg class="upload-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M3 7.5A2.5 2.5 0 0 1 5.5 5h4l2 2H18.5A2.5 2.5 0 0 1 21 9.5v8a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5v-10Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+            <path d="M3.5 10h17" stroke="currentColor" stroke-width="1.7"/>
+          </svg>
+          <span>Abrir pasta</span>
+          <input type="file" id="arqPasta" webkitdirectory multiple>
+        </label>
+        <label class="quality-option" for="melhorarQualidade">
+          <input type="checkbox" id="melhorarQualidade">
+          <span class="quality-copy">
+            <span class="quality-title">Melhorar Qualidade</span>
+            <span class="quality-description">Melhorar Nitidez das fotos</span>
+          </span>
+        </label>
+      </div>
+      <p id="erro" class="erro"></p>
+    </section>
+    <section class="panel selecao-panel" id="selecaoPanel">
+      <div class="selecao-head">
+        <h2>Fotos</h2>
+        <span class="counter" id="contadorGrade">0 · 0 fotos</span>
+      </div>
+      <div class="toolbar-row">
+        <button type="button" class="secondary inline" id="btnTodas">Todas</button>
+        <button type="button" class="secondary inline" id="btnNenhuma">Nenhuma</button>
+      </div>
+      <div class="thumb-grid" id="gradeImagens"></div>
+      <button type="button" class="primary" id="btnContinuarSelecao" disabled>Continuar</button>
+    </section>
+    <section class="panel preview-zone" id="previewZone">
+      <div class="preview-header">
+        <span class="counter" id="counter">0 / 0</span>
+        <span class="filename" id="filename"></span>
+      </div>
+      <div class="split">
+        <div class="option" id="optBranca" tabindex="0" role="button" aria-label="Clara">
+          <div class="option-head">Clara <kbd>1</kbd></div>
+          <canvas id="canvasBranca"></canvas>
+        </div>
+        <div class="option" id="optPreta" tabindex="0" role="button" aria-label="Escura">
+          <div class="option-head">Escura <kbd>2</kbd></div>
+          <canvas id="canvasPreta"></canvas>
+        </div>
+      </div>
+      <div class="actions-row">
+        <label class="check">
+          <input type="checkbox" id="aplicarRestantes">Mesma escolha nas próximas</label>
+      </div>
+      <div class="nav-row">
+        <button type="button" class="secondary" id="btnReescolher">Trocar fotos</button>
+        <button type="button" class="secondary" id="btnVoltar">Anterior</button>
+        <button type="button" class="secondary" id="btnPular">Pular</button>
+      </div>
+      <button type="button" class="primary" id="btnDownload" disabled>Baixar ZIP</button>
+      <div id="finishPanel" class="escondido">
+        <div class="loading-bar"><div class="loading-fill" id="exportProgress"></div></div>
+        <p class="status-text" id="exportText"></p>
+      </div>
+    </section>
+  </div>
+  <script src="vendor/jszip.min.js"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
